@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Alunos</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+
+<body>
+    <h1 style="text-align: center;">Cadastro de Alunos</h1>
+
+    <div class="form-container">
+        <form th:action="@{/alunos/salvar}" method="post" th:object="${aluno}">
+
+            <input type="hidden" name="idAluno" th:field="*{idAluno}" readonly>
+
+            <label for="nomeAluno">Nome:</label>
+            <input type="text" name="nomeAluno" th:field="*{nomeAluno}">
+
+            <label for="enderecoAluno">Endereço:</label>
+            <input type="text" name="enderecoAluno" th:field="*{enderecoAluno}">
+
+            <label for="telefoneAluno">Telefone:</label>
+            <input type="text" name="telefoneAluno" th:field="*{telefoneAluno}">
+
+            <label for="cpfAluno">CPF:</label>
+            <input type="text" name="cpfAluno" th:field="*{cpfAluno}">
+
+            <label for="raAluno">RA:</label>
+            <input type="text" name="raAluno" th:field="*{raAluno}">
+
+            <select th:field="*{curso}">
+                <option value="" disabled selected>Selecione o curso</option>
+                <option th:each="curso : ${cursos}" th:text="${curso.nomeCurso}"
+                    th:value="${curso.idCurso}"></option>
+            </select>
+
+            <input type="submit" value="Salvar">
+        </form>
+    </div>
+    <p style="text-align: center;"><a href="/fatecweb"><img src="/images/voltar.png"></a></p>
+</body>
+
+</html>
